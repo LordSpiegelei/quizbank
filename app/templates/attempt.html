@@ -2,8 +2,8 @@
 {% from "_macros.html" import icon %}
 {% block title %}{{ attempt.exam.title }} – {{ super() }}{% endblock %}
 {% block head %}
-<script defer src="{{ url_for('static', path='quiz.js') }}"></script>
-<script defer src="{{ url_for('static', path='vendor/alpine.min.js') }}"></script>
+<script defer src="{{ path('static', path='quiz.js') }}"></script>
+<script defer src="{{ path('static', path='vendor/alpine.min.js') }}"></script>
 {% endblock %}
 
 {# Focus mode: no sidebar, just the question and the answer sheet. #}

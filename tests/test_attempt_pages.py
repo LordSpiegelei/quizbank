@@ -33,6 +33,8 @@ def test_runner_page_hides_solutions(client) -> None:
     attempt_id = _start(client, exam_id)
     page = client.get(f"/attempts/{attempt_id}").text
     assert "GEHEIM" not in page
+    assert 'src="/static/quiz.js"' in page
+    assert "http://testserver" not in page
     quiz = _quiz_data(page)
     question = quiz["questions"][0]
     assert set(question) == {

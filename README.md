@@ -46,6 +46,8 @@ docker run -d -p 127.0.0.1:8000:8000 \
 
 > **There is no login.** quizbank is meant for a single person on their own machine and binds to `127.0.0.1`. Don't expose it to a network without putting authentication in front of it. If several people want to use it, run one instance each, with its own `./data`.
 
+**Behind a reverse proxy:** keep the `127.0.0.1` port binding and let the proxy (e.g. Caddy, Traefik or nginx) terminate TLS and add authentication. All links the app generates are root-relative, so HTTPS works without any `X-Forwarded-*` configuration. Serving under a sub-path (e.g. `/quizbank/`) is not supported; give it its own (sub)domain.
+
 To try it out, copy the example exams from [`examples/`](examples/) into `./questions` and restart, or upload them on the **Import** page.
 
 ## Exam files

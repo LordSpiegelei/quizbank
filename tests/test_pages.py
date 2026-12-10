@@ -31,7 +31,11 @@ def test_static_assets_are_served(client) -> None:
     ):
         assert client.get(f"/static/{asset}").status_code == 200, asset
     assert client.get("/static/shell.js").status_code == 200
-    assert 'id="theme-toggle"' in client.get("/").text
+    page = client.get("/").text
+    assert 'id="theme-toggle"' in page
+    # Root-relative links, so a TLS-terminating reverse proxy needs no forwarded headers.
+    assert 'href="/static/app.css"' in page
+    assert "http://testserver" not in page
 
 
 def test_upload_valid_file(client) -> None:
